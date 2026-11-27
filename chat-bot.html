@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <title>chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function ChatInput() {
+        return (
+          <div>
+            <input placeholder="send a message to the chatbot" size="50" />
+            <button>send</button>
+          </div>
+        );
+      }
+      function ChatMessage({ message, sender }) {
+        //const message = props.message;
+        //const sender = props.sender;
+        //const {message,sender}=props;
+
+        /* if (sender === "robot") {
+                return (
+                  <div>
+                    <img src="robot.png" width="50" />
+                    <p>{message}</p>
+                  </div>
+                );
+              }
+                */
+        return (
+          <div>
+            {sender === "chatbot" && <img src="robot.png" width="50" />}
+            {message}
+            {sender === "user" && <img src="user.png" width="50" />}
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <>
+            <ChatInput />
+            <ChatMessage message="hello chatbot" sender="user" />
+            <ChatMessage
+              message="Hello, how can I help you?"
+              sender="chatbot"
+            />
+            <ChatMessage message="can you get me today's date" sender="user" />
+            <ChatMessage message="Hello, today's date is..." sender="chatbot" />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
