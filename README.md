@@ -83,6 +83,6 @@ Learning reference: [SuperSimpleDev React Course](https://github.com/SuperSimple
 
 ## Author
 
-**Sri Nambi Rajan M**
+**Sanjit sr**
 
 GitHub: [@sanjitsr2025cse-code](https://github.com/sanjitsr2025cse-code)
